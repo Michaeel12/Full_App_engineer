@@ -3,6 +3,7 @@ uvicorn[standard]==0.32.0
 sqlmodel==0.0.27
 passlib[bcrypt]==1.7.4
 pydantic-settings==2.7.1
+pydantic[email]
 bcrypt==4.1.2
 python-jose[cryptography]==3.3.0
 python-multipart==0.0.12
