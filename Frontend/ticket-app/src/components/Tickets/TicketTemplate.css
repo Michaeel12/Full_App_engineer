@@ -1,0 +1,439 @@
+/* Ticket Template Styles */
+.ticket-template-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+/* Toggle Buttons */
+.toggle-btn,
+.add-template-btn {
+    padding: 14px 28px;
+    background: #1f2937;
+    color: #f3f4f6;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toggle-btn:hover,
+.add-template-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.toggle-btn:active,
+.add-template-btn:active {
+    transform: translateY(0);
+}
+
+/* Templates Container */
+.ticket-templates-container {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ticket-templates-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: #1f2937;
+}
+
+.ticket-templates-container h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ticket-templates-container h2::before {
+    content: '📋';
+    font-size: 30px;
+}
+
+/* Templates List */
+.ticket-templates-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ticket-templates-container li {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid #e5e7eb;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-templates-container li:hover {
+    transform: translateX(8px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-left-color: #111827;
+}
+
+.ticket-templates-container h3 {
+    color: #2c3e50;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.ticket-templates-container span {
+    display: inline-block;
+    padding: 6px 12px;
+    background: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-top: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Template Details */
+.template-details {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+    border: 2px solid #e2e8f0;
+    animation: expandDetails 0.3s ease-out;
+}
+
+@keyframes expandDetails {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+.template-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.detail-item {
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #e5e7eb;
+}
+
+.detail-item strong {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.detail-item span {
+    display: block;
+    color: #2c3e50;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Show Details Button */
+.show-details-btn {
+    padding: 8px 16px;
+    background: #374151;
+    color: #f9fafb;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.show-details-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Create Template Form */
+.create-template-form {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+.create-template-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: #1f2937;
+}
+
+.create-template-form h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.create-template-form h2::before {
+    content: '➕';
+    font-size: 28px;
+}
+
+.create-template-form form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.create-template-form input[type="text"],
+.create-template-form textarea,
+.create-template-form select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+    box-sizing: border-box;
+}
+
+.create-template-form input:focus,
+.create-template-form textarea:focus,
+.create-template-form select:focus {
+    outline: none;
+    border-color: #1f2937;
+    box-shadow: 0 0 0 4px rgba(31, 41, 55, 0.15);
+    transform: translateY(-2px);
+}
+
+.create-template-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.create-template-form select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+.create-template-form button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background: #1f2937;
+    color: #f3f4f6;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.create-template-form button[type="submit"]:hover {
+    background: #111827;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Status & Priority Badges */
+.badge {
+    display: inline-block;
+    padding: 6px 14px !important;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 !important;
+    background: #e5e7eb !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+}
+
+.badge-status-open,
+.badge-status-in-progress,
+.badge-status-closed,
+.badge-priority-low,
+.badge-priority-medium,
+.badge-priority-high {
+    background: #d1d5db !important;
+    color: #111827 !important;
+}
+
+/* Loading & Error States */
+.loading-container,
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    font-size: 18px;
+    color: #6b7280;
+}
+
+.error-container {
+    color: #111827;
+    background: #f3f4f6;
+    border-radius: 15px;
+    padding: 40px;
+    margin: 20px 0;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .ticket-template-page {
+        padding: 20px 15px;
+    }
+
+    .ticket-templates-container,
+    .create-template-form {
+        padding: 25px 20px;
+    }
+
+    .template-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .toggle-btn,
+    .add-template-btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .ticket-templates-container h2,
+    .create-template-form h2 {
+        font-size: 20px;
+    }
+    
+    .template-actions {
+        flex-direction: column;
+    }
+    
+    .use-template-btn,
+    .show-details-btn {
+        width: 100%;
+        min-width: unset;
+    }
+}
+
+/* ✅ Template Actions - przyciski obok siebie */
+.template-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.use-template-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+}
+
+.use-template-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.5);
+}
+
+.use-template-btn:active {
+    transform: translateY(0);
+}
