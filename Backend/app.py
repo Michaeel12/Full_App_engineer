@@ -19,9 +19,18 @@ from models.userpermissions import UserPermissions
 from models.group import Group
 from auth.security import hash_password
 import logging
+import os
 
 # Konfiguracja loggera
-logging.basicConfig(level=logging.INFO)
+log_file_path = os.path.join(os.path.dirname(__file__), "app.log")
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler(log_file_path, encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
 logger = logging.getLogger(__name__)
 
 
