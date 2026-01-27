@@ -168,8 +168,7 @@
 }
 
 .btn-save:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+    background: #111827;
 }
 
 .btn-cancel {
@@ -178,8 +177,7 @@
 }
 
 .btn-cancel:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+    background: #4b5563;
 }
 
 .btn-edit {
@@ -188,8 +186,7 @@
 }
 
 .btn-edit:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    background: #1f2937;
 }
 
 .btn:disabled {
@@ -215,10 +212,6 @@
     gap: 10px;
 }
 
-.attachments-title::before {
-    content: '📎';
-    font-size: 24px;
-}
 
 .attachments-grid {
     display: grid;
@@ -227,19 +220,17 @@
 }
 
 .attachment-card {
-    border: 2px solid #e9ecef;
-    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
     padding: 15px;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    transition: all 0.3s ease;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
     position: relative;
     overflow: hidden;
 }
 
 .attachment-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    border-color: #667eea;
+    border-color: #9ca3af;
 }
 
 .attachment-filename {
@@ -270,15 +261,15 @@
 
 .attachment-icon-preview {
     padding: 30px;
-    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    background: #f3f4f6;
     border-radius: 8px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease;
 }
 
 .attachment-icon-preview:hover {
-    background: linear-gradient(135deg, #dee2e6 0%, #ced4da 100%);
+    background: #e5e7eb;
 }
 
 .attachment-icon {
@@ -301,35 +292,22 @@
 .attachment-btn {
     flex: 1;
     padding: 8px 12px;
-    border: none;
+    border: 1px solid #d1d5db;
     border-radius: 6px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
     text-decoration: none;
     text-align: center;
     display: inline-block;
+    background: #ffffff;
+    color: #374151;
 }
 
-.attachment-btn-download {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-    color: white;
-}
-
-.attachment-btn-download:hover {
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
-    transform: translateY(-2px);
-}
-
-.attachment-btn-preview {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    color: white;
-}
-
-.attachment-btn-preview:hover {
-    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
-    transform: translateY(-2px);
+.attachment-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
 }
 
 /* Comments Section (will be styled in Comments component) */
@@ -390,23 +368,25 @@
     position: absolute;
     top: 15px;
     right: 15px;
-    background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
-    color: white;
+    background: none !important;
+    color: #6b7280;
     border: none;
-    border-radius: 50%;
+    outline: none;
     width: 40px;
     height: 40px;
     cursor: pointer;
     font-size: 24px;
     font-weight: bold;
     line-height: 1;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+    transition: color 0.2s ease;
 }
 
-.preview-close:hover {
-    transform: rotate(90deg) scale(1.1);
-    box-shadow: 0 6px 18px rgba(220, 53, 69, 0.6);
+.preview-close:hover,
+.preview-close:focus,
+.preview-close:active {
+    color: #374151;
+    background: none !important;
+    outline: none;
 }
 
 .preview-title {
@@ -438,19 +418,17 @@
 
 .preview-download-btn {
     padding: 12px 24px;
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    background: #374151;
     color: white;
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
     display: inline-block;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    transition: background-color 0.2s ease;
 }
 
 .preview-download-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 123, 255, 0.4);
+    background: #1f2937;
 }
 
 /* Loading State */

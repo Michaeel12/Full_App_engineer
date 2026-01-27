@@ -34,16 +34,18 @@
 }
 
 .metric-card {
-    background: #f8fafc;
+    background: white;
     padding: 24px;
     border-radius: 8px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     border: 1px solid #e5e7eb;
-    transition: box-shadow 0.2s ease;
+    transition: all 0.2s ease;
+    border-left: 4px solid #e5e7eb;
 }
 
 .metric-card:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }
 
 .metric-card h3 {
@@ -51,6 +53,8 @@
     font-weight: 600;
     margin-bottom: 12px;
     color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .metric-value {
@@ -58,7 +62,55 @@
     font-weight: 700;
     margin: 0;
     line-height: 1;
-    color: #111827;
+}
+
+/* Kolory dla kart metryk */
+.metric-card.blue {
+    border-left-color: #3b82f6;
+}
+
+.metric-card.blue .metric-value {
+    color: #3b82f6;
+}
+
+.metric-card.orange {
+    border-left-color: #f59e0b;
+}
+
+.metric-card.orange .metric-value {
+    color: #f59e0b;
+}
+
+.metric-card.green {
+    border-left-color: #10b981;
+}
+
+.metric-card.green .metric-value {
+    color: #10b981;
+}
+
+.metric-card.indigo {
+    border-left-color: #6366f1;
+}
+
+.metric-card.indigo .metric-value {
+    color: #6366f1;
+}
+
+.metric-card.purple {
+    border-left-color: #8b5cf6;
+}
+
+.metric-card.purple .metric-value {
+    color: #8b5cf6;
+}
+
+.metric-card.pink {
+    border-left-color: #ec4899;
+}
+
+.metric-card.pink .metric-value {
+    color: #ec4899;
 }
 
 /* Siatka wykresów */

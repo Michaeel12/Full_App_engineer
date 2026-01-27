@@ -330,9 +330,11 @@ function AddTicket({ templateData }) {
           >
             {files.length === 0 ? (
               <div className="drop-content">
-                <div className="drop-icon">
-                  {isDragOver ? '↓' : '📁'}
-                </div>
+                {isDragOver ? (
+                  <div className="drop-icon-box"></div>
+                ) : (
+                  <div className="drop-icon">📁</div>
+                )}
                 <div className="drop-text">
                   {isDragOver 
                     ? 'Upuść pliki!' 

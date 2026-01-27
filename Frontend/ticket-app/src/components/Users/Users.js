@@ -344,10 +344,10 @@ function DisplayUsers(){
                                 isUserBeingEdited(user.id) ? (
                                     <td>
                                         <button onClick={handleSaveEdit} className="save-btn-small">
-                                            ✅
+                                            Zapisz
                                         </button>
                                         <button onClick={handleCancelEdit} className="cancel-btn-small">
-                                            ❌
+                                            Anuluj
                                         </button>
                                     </td>
                                 ) : null
@@ -371,17 +371,17 @@ function DisplayUsers(){
                     }}
                 >
                     <div className="context-menu-item" onClick={() => handleViewDetails(contextMenu.userId)}>
-                        📋 Pokaż szczegóły
+                        Pokaż szczegóły
                     </div>
                     <div className="context-menu-item" onClick={() => handleEditUser(contextMenu.userId)}>
-                        ✏️ Edytuj użytkownika
+                        Edytuj użytkownika
                     </div>
                     <div className="context-menu-item" onClick={() => handleChangePassword(contextMenu.userId)}>
-                        🔑 Zmień hasło
+                        Zmień hasło
                     </div>
                     <div className="context-menu-separator"></div>
                     <div className="context-menu-item danger" onClick={() => handleDeleteUser(contextMenu.userId)}>
-                        🗑️ Usuń użytkownika
+                        Usuń użytkownika
                     </div>
                 </div>
             )}

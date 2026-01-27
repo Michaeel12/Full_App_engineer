@@ -296,6 +296,7 @@
 .user-checkbox-item {
     display: flex;
     align-items: center;
+    gap: 12px;
     padding: 10px;
     border-radius: 6px;
     transition: background-color 0.2s ease;
@@ -307,8 +308,11 @@
 }
 
 .user-checkbox-item input[type="checkbox"] {
-    margin-right: 12px;
-    transform: scale(1.2);
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
     accent-color: var(--brand);
 }
 
@@ -316,6 +320,7 @@
     cursor: pointer;
     color: #374151;
     font-weight: 500;
+    flex: 1;
 }
 
 /* Buttons */

@@ -40,5 +40,8 @@ class User(SQLModel, table=True):
         back_populates="users",
         link_model=UserGroupLink
     )
-    permissions: Optional["UserPermissions"] = Relationship(back_populates="user")
+    permissions: Optional["UserPermissions"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"}
+    )
     

@@ -8,6 +8,26 @@ from .mailConfig import get_mail_config
 
 logger = logging.getLogger(__name__)
 
+def translate_status(status: str) -> str:
+    """Tłumaczy status z angielskiego na polski"""
+    translations = {
+        'open': 'Otwarte',
+        'in_progress': 'W trakcie',
+        'closed': 'Zamknięte',
+        'resolved': 'Rozwiązane'
+    }
+    return translations.get(status.lower() if status else '', status)
+
+def translate_priority(priority: str) -> str:
+    """Tłumaczy priorytet z angielskiego na polski"""
+    translations = {
+        'low': 'Niski',
+        'medium': 'Średni',
+        'high': 'Wysoki',
+        'critical': 'Krytyczny'
+    }
+    return translations.get(priority.lower() if priority else '', priority)
+
 def send_email(
     subject: str,
     recipients: Union[str, List[str]],
@@ -22,6 +42,7 @@ def send_email(
         username = os.getenv('MAIL_USERNAME') or config.get('MAIL_USERNAME')
         password = os.getenv('MAIL_PASSWORD') or config.get('MAIL_PASSWORD')
         from_email = os.getenv('MAIL_FROM') or config.get('MAIL_FROM')
+        from_name = os.getenv('MAIL_FROM_NAME') or config.get('MAIL_FROM_NAME', '')
         use_tls = (os.getenv('MAIL_USE_TLS') or str(config.get('MAIL_USE_TLS', True))).lower() == 'true'
         use_ssl = (os.getenv('MAIL_USE_SSL') or str(config.get('MAIL_USE_SSL', False))).lower() == 'true'
         
@@ -38,8 +59,12 @@ def send_email(
             msg.attach(MIMEText(html, 'html', 'utf-8'))
         else:
             msg = MIMEText(body, 'plain', 'utf-8')
-            
-        msg['From'] = from_email
+        
+        # Formatuj From header z nazwą nadawcy jeśli podana
+        if from_name:
+            msg['From'] = f'"{from_name}" <{from_email}>'
+        else:
+            msg['From'] = from_email
         msg['To'] = ', '.join(recipients)
         msg['Subject'] = subject
             
@@ -80,6 +105,13 @@ def format_field_value(field: str, value) -> str:
         if "(ID:" in value:
             return value.split(" (ID:")[0]
         return value
+    
+    # Tłumaczenie statusu i priorytetu
+    if field == 'status':
+        return translate_status(str(value))
+    
+    if field == 'priority':
+        return translate_priority(str(value))
     
     return str(value)
 
@@ -156,6 +188,10 @@ System Ticketów
 def build_ticket_created_email(ticket_id: int, ticket_title: str, ticket_status: str, ticket_priority: str) -> tuple:
     subject = f"Nowy ticket #{ticket_id} został utworzony"
     
+    # Tłumaczenie statusu i priorytetu
+    translated_status = translate_status(ticket_status)
+    translated_priority = translate_priority(ticket_priority)
+    
     # Treść plain text
     body = f"""
 Witaj!
@@ -165,8 +201,8 @@ Twój ticket został pomyślnie utworzony w systemie.
 Szczegóły:
 - Numer ticketu: #{ticket_id}
 - Tytuł: {ticket_title}
-- Status: {ticket_status}
-- Priorytet: {ticket_priority}
+- Status: {translated_status}
+- Priorytet: {translated_priority}
 
 Otrzymasz powiadomienie email gdy ticket zostanie zaktualizowany.
 
@@ -185,8 +221,8 @@ System Ticketów
     <ul>
         <li><strong>Numer ticketu:</strong> #{ticket_id}</li>
         <li><strong>Tytuł:</strong> {ticket_title}</li>
-        <li><strong>Status:</strong> {ticket_status}</li>
-        <li><strong>Priorytet:</strong> {ticket_priority}</li>
+        <li><strong>Status:</strong> {translated_status}</li>
+        <li><strong>Priorytet:</strong> {translated_priority}</li>
     </ul>
     
     <p>Otrzymasz powiadomienie email gdy ticket zostanie zaktualizowany.</p>
@@ -581,6 +617,7 @@ def test_mail_config():
         username = os.getenv('MAIL_USERNAME') or config.get('MAIL_USERNAME')
         password = os.getenv('MAIL_PASSWORD') or config.get('MAIL_PASSWORD')
         from_email = os.getenv('MAIL_FROM') or config.get('MAIL_FROM')
+        from_name = os.getenv('MAIL_FROM_NAME') or config.get('MAIL_FROM_NAME', '')
         use_tls = (os.getenv('MAIL_USE_TLS') or str(config.get('MAIL_USE_TLS', True))).lower() == 'true'
         use_ssl = (os.getenv('MAIL_USE_SSL') or str(config.get('MAIL_USE_SSL', False))).lower() == 'true'
         

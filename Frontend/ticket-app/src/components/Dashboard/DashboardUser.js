@@ -183,6 +183,17 @@ return (
                 </div>
             )}
             
+            {currentView === "ticket-template" && (
+                <div className="content-section content-section-centered">
+                    <TicketTemplate 
+                        onUseTemplate={(data) => {
+                            setTemplateData(data);
+                            setCurrentView("add-ticket");
+                        }}
+                    />
+                </div>
+            )}            
+            
             {currentView === "profile" && (
                 <div className="content-section content-section-centered">
                     <InfoAboutMe />
@@ -193,16 +204,7 @@ return (
                     <Guide />
                 </div>
             )}
-            {currentView === "ticket-template" && (
-                <div className="content-section content-section-centered">
-                    <TicketTemplate 
-                        onUseTemplate={(data) => {
-                            setTemplateData(data);
-                            setCurrentView("add-ticket");
-                        }}
-                    />
-                </div>
-            )}
+
             {currentView === "stats" && userInfo?.is_admin && (
                 <div className="content-section content-section-centered">
                     <Stats />

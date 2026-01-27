@@ -56,7 +56,8 @@ def create_or_update_mail_config_endpoint(
             use_ssl=mail_config.use_ssl,
             username=mail_config.username,
             password=mail_config.password,
-            sender_email=mail_config.sender_email
+            sender_email=mail_config.sender_email,
+            sender_name=mail_config.sender_name
         )
         logger.info(f"Mail configuration created/updated by user {current_user.username}")
         return config
@@ -78,7 +79,8 @@ def update_mail_config_endpoint(
         use_ssl=mail_config.use_ssl,
         username=mail_config.username,
         password=mail_config.password,
-        sender_email=mail_config.sender_email
+        sender_email=mail_config.sender_email,
+        sender_name=mail_config.sender_name
     )
     
     if not config:

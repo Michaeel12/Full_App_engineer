@@ -10,6 +10,7 @@ class MailConfigCreate(BaseModel):
     username: Optional[str] = None
     password: Optional[str] = None
     sender_email: str
+    sender_name: Optional[str] = None
 
 class MailConfigRead(BaseModel):
     id: int
@@ -20,6 +21,7 @@ class MailConfigRead(BaseModel):
     username: Optional[str] = None
     password: Optional[str] = None
     sender_email: str
+    sender_name: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 
@@ -34,4 +36,5 @@ class MailConfigUpdate(BaseModel):
     username: Optional[str] = None
     password: Optional[str] = None
     sender_email: Optional[str] = None
+    sender_name: Optional[str] = None
     updated_at: Optional[datetime] = None

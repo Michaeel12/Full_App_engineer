@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from '../../config/api';
 import './Login.css';
 
 function Login({ onLogin }) {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -24,6 +26,7 @@ function Login({ onLogin }) {
       localStorage.setItem("token", response.data.access_token);
       localStorage.setItem("is_admin", response.data.is_admin);
       if (onLogin) onLogin();
+      navigate("/");
     } catch (err) {
       setError("Nieprawidłowy login lub hasło");
     } finally {

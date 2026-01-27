@@ -79,11 +79,6 @@
     gap: 10px;
 }
 
-.ticket-templates-container h2::before {
-    content: '📋';
-    font-size: 30px;
-}
-
 /* Templates List */
 .ticket-templates-container ul {
     list-style: none;
@@ -230,11 +225,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-.create-template-form h2::before {
-    content: '➕';
-    font-size: 28px;
 }
 
 .create-template-form form {

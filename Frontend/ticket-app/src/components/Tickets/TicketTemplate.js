@@ -167,7 +167,7 @@ const fetchTemplates = async () => {
                                     handleUseTemplate(template); 
                                 }}
                             >
-                                📝 Użyj szablonu
+                                Użyj szablonu
                             </button>
                             
                             <button 

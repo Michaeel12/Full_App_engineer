@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from '../../config/api';
 import './Register.css';
 
 function Register() {
+    const navigate = useNavigate();
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -25,11 +27,12 @@ function Register() {
                 password,
                 full_name: fullName.trim() === "" ? null : fullName
             });
-            setSuccess("Rejestracja zakończona sukcesem! Możesz się teraz zalogować.");
+            setSuccess("Rejestracja zakończona sukcesem! Przesyłamy Cię do logowania...");
             setUsername("");
             setEmail("");
             setPassword("");
             setFullName("");
+            setTimeout(() => navigate("/login"), 2000);
         } catch (err) {
             const errorMessage = err.response?.data?.detail || "Błąd rejestracji. Spróbuj ponownie.";
             setError(errorMessage);
@@ -126,7 +129,13 @@ function Register() {
                 
                 <div className="register-footer">
                     <p className="register-footer-text">Masz już konto?</p>
-                    <a href="/login" className="register-footer-link">Zaloguj się tutaj</a>
+                    <button 
+                        onClick={() => navigate('/login')}
+                        className="register-footer-link"
+                        style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                    >
+                        Zaloguj się tutaj
+                    </button>
                 </div>
             </div>
         </div>

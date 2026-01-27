@@ -73,47 +73,28 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 0.2s ease;
     position: relative;
     overflow: hidden;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.filter-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    transition: left 0.5s ease;
-}
-
-.filter-button:hover::before {
-    left: 100%;
 }
 
 .filter-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    opacity: 0.9;
 }
 
 .filter-button.active {
     color: white;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .filter-button.inactive {
-    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    background: #6c757d;
     color: white;
 }
 
 .filter-button.inactive:hover {
-    background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+    background: #5a6268;
 }
 
 /* Filter button specific colors */

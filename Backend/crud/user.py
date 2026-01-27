@@ -4,6 +4,9 @@ from auth.security import hash_password
 from auth.ip_utils import get_client_ip
 from fastapi import Request
 from models.userpermissions import UserPermissions
+from models.ticket import Ticket
+from models.comment import Comment
+from models.ticketattachment import TicketAttachment
 from typing import Optional
 
 def create_user(db: Session, username: str, email: str, password: str, full_name: str = None) -> User:
@@ -137,6 +140,32 @@ def delete_user(db: Session, user_id: int) -> bool:
     if not user:
         return False
 
+    # Ustaw user_id na NULL w zgłoszeniach utworzonych przez użytkownika
+    tickets_created = db.exec(select(Ticket).where(Ticket.user_id == user_id)).all()
+    for ticket in tickets_created:
+        ticket.user_id = None
+        db.add(ticket)
+    
+    # Ustaw assignee_id na NULL w zgłoszeniach przypisanych do użytkownika
+    tickets_assigned = db.exec(select(Ticket).where(Ticket.assignee_id == user_id)).all()
+    for ticket in tickets_assigned:
+        ticket.assignee_id = None
+        db.add(ticket)
+    
+    # Ustaw user_id na NULL w komentarzach użytkownika
+    comments = db.exec(select(Comment).where(Comment.user_id == user_id)).all()
+    for comment in comments:
+        comment.user_id = None
+        db.add(comment)
+    
+    # Ustaw user_id na NULL w załącznikach użytkownika
+    attachments = db.exec(select(TicketAttachment).where(TicketAttachment.user_id == user_id)).all()
+    for attachment in attachments:
+        attachment.user_id = None
+        db.add(attachment)
+    
+    # Uprawnienia zostaną usunięte automatycznie dzięki cascade="all, delete-orphan"
+    
     db.delete(user)
     db.commit()
     return True

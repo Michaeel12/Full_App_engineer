@@ -433,7 +433,9 @@ function TicketDetails() {
 
         <div className="info-field">
           <span className="info-label">SLA:</span>
-          <span className="info-value">{ticket.SLA || getSLAValue(ticket.priority)}</span>
+          {userPermissions?.can_view_SLA && (
+            <span className="info-value">{ticket.SLA || getSLAValue(ticket.priority)}</span>
+          )}
         </div>
 
         {(currentUser?.is_admin || userPermissions?.can_see_IP_address) && (
@@ -543,7 +545,6 @@ function TicketDetails() {
                   
                   {!isImage(attachment.filename) && !isPDF(attachment.filename) && (
                     <div className="attachment-icon-preview">
-                      <div className="attachment-icon">📎</div>
                       <div className="attachment-type-label">Plik</div>
                     </div>
                   )}

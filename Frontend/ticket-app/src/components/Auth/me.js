@@ -8,12 +8,14 @@ function InfoAboutMe() {
     const [username, setUsername] = useState("");
     const [isAdmin, setIsAdmin] = useState(false);
     const [role, setRole] = useState("");
+    const [editUsername, setEditUsername] = useState("");
     const [mail, setMail] = useState("");
     const [departments, setDepartments] = useState("");
-
+    const [userPermissions, setUserPermissions] = useState(null);
     const [loading, setLoading] = useState(true);
     const [editMode, setEditMode] = useState(false);
     const [changePasswordMode, setChangePasswordMode] = useState(false);
+    const [user, setUser] = useState(null);
     
     // Stany dla edycji danych
     const [editFullName, setEditFullName] = useState("");
@@ -40,12 +42,14 @@ function InfoAboutMe() {
             setFullName(user.full_name ?? "Użytkownik");
             setUsername(user.username ?? "brak");
             setIsAdmin(user.is_admin ?? false);
+            setUser(user.id ? user : null);
             setRole(user.role ?? "brak");
             setMail(user.email ?? "brak");
             setDepartments(user.department ?? "brak");
             
             // Ustaw wartości dla edycji
             setEditFullName(user.full_name ?? "");
+            setEditUsername(user.username ?? "");  
             setEditMail(user.email ?? "");
         } catch (error) {
             console.error("Błąd pobierania danych użytkownika:", error);
@@ -56,6 +60,7 @@ function InfoAboutMe() {
     };
     fetchUserData();
     fetchUserGroup();
+    fetchUserPermissions();
 }, []);
 
     const fetchUserGroup = async () => {
@@ -73,6 +78,20 @@ function InfoAboutMe() {
     }
   };
 
+  const fetchUserPermissions = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.get(`${API_URL}/permissions/me`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      
+      console.log("User permissions:", response.data);
+      setUserPermissions(response.data);
+    } catch (error) {
+      console.error("Błąd pobierania uprawnień użytkownika:", error);
+    }
+  };
+
 const handleEditSubmit = async () => {
     setError("");
     setSuccess("");
@@ -81,7 +100,8 @@ const handleEditSubmit = async () => {
         const token = localStorage.getItem("token");
         const response = await axios.post(`${API_URL}/users/update-info`, {
             email: editMail,
-            full_name: editFullName
+            full_name: editFullName,
+            username: editUsername
         }, {
             headers: { Authorization: `Bearer ${token}` }
         });
@@ -89,6 +109,7 @@ const handleEditSubmit = async () => {
         // Aktualizuj wyświetlane dane
         setFullName(response.data.full_name ?? "Użytkownik");
         setMail(response.data.email ?? "brak");
+        setUsername(response.data.username ?? "brak");
         
         setEditMode(false);
         setSuccess("Dane zostały zaktualizowane pomyślnie!");
@@ -256,8 +277,24 @@ const handlePasswordSubmit = async (e) => {
                                 </h3>
                                 <div className="info-item">
                                     <span className="info-label">Nazwa użytkownika</span>
-                                    <span className="info-value">{username}</span>
+                                    {editMode && userPermissions?.can_change_username ? (
+                                        <input
+                                            type="text"
+                                            value={editUsername}
+                                            onChange={(e) => setEditUsername(e.target.value)}
+                                            style={{ 
+                                                padding: '8px 12px',
+                                                border: '2px solid #dee2e6',
+                                                borderRadius: '8px',
+                                                fontSize: '14px',
+                                                maxWidth: '200px'
+                                            }}
+                                        />
+                                    ) : (
+                                        <span className="info-value">{username}</span>
+                                    )}                                    
                                 </div>
+                                    
                                 <div className="info-item">
                                     <span className="info-label">Imię i nazwisko</span>
                                     {editMode ? (
@@ -336,12 +373,14 @@ const handlePasswordSubmit = async (e) => {
                                     >
                                         Edytuj dane
                                     </button>
+                                    {userPermissions?.can_change_password && (
                                     <button 
                                         className="action-btn secondary"
                                         onClick={() => setChangePasswordMode(true)}
                                     >
                                         Zmień hasło
                                     </button>
+                                    )}
                                 </>
                             ) : (
                                 <>
@@ -357,6 +396,7 @@ const handlePasswordSubmit = async (e) => {
                                             setEditMode(false);
                                             setEditFullName(fullName === "Użytkownik" ? "" : fullName);
                                             setEditMail(mail === "brak" ? "" : mail);
+                                            setEditUsername(username === "brak" ? "" : username);
                                         }}
                                     >
                                         Anuluj

@@ -10,6 +10,7 @@ function Mailconfig() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [senderEmail, setSenderEmail] = useState("");
+    const [senderName, setSenderName] = useState("");
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -29,6 +30,7 @@ function Mailconfig() {
             setUsername(config.username || "");
             setPassword(config.password || "");
             setSenderEmail(config.sender_email || "");
+            setSenderName(config.sender_name || "");
         } catch (error) {
             console.error("Błąd pobierania konfiguracji mailowej:", error);
             setMessage("Nie można pobrać konfiguracji mailowej lub nie istnieje.");
@@ -51,7 +53,8 @@ function Mailconfig() {
                 use_ssl: useSsl,
                 username: username,
                 password: password,
-                sender_email: senderEmail
+                sender_email: senderEmail,
+                sender_name: senderName
             }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -135,6 +138,16 @@ function Mailconfig() {
                             type="email"
                             value={senderEmail}
                             onChange={(e) => setSenderEmail(e.target.value)}
+                            placeholder="przyklad@example.com"
+                        />
+                    </label>
+                    <label>
+                        Nazwa nadawcy (opcjonalnie):
+                        <input
+                            type="text"
+                            value={senderName}
+                            onChange={(e) => setSenderName(e.target.value)}
+                            placeholder="np. Administrator, Helpdesk, itp."
                         />
                     </label>
                     <label>

@@ -6,7 +6,7 @@ def get_mail_config(db: Session) -> Optional[MailConfig]:
     statement = select(MailConfig).order_by(MailConfig.created_at.desc())
     return db.exec(statement).first()
 
-def create_or_update_mail_config(db: Session, smtp_server: str, smtp_port: int, use_tls: bool, use_ssl: bool, username: str, password: str, sender_email: str) -> MailConfig:
+def create_or_update_mail_config(db: Session, smtp_server: str, smtp_port: int, use_tls: bool, use_ssl: bool, username: str, password: str, sender_email: str, sender_name: Optional[str] = None) -> MailConfig:
 
     existing_config = get_mail_config(db)
     
@@ -20,7 +20,8 @@ def create_or_update_mail_config(db: Session, smtp_server: str, smtp_port: int, 
             use_ssl=use_ssl, 
             username=username, 
             password=password, 
-            sender_email=sender_email
+            sender_email=sender_email,
+            sender_name=sender_name
         )
     else:
        
@@ -31,14 +32,15 @@ def create_or_update_mail_config(db: Session, smtp_server: str, smtp_port: int, 
             use_ssl=use_ssl, 
             username=username, 
             password=password, 
-            sender_email=sender_email
+            sender_email=sender_email,
+            sender_name=sender_name
         )
         db.add(new_config)
         db.commit()
         db.refresh(new_config)
         return new_config
 
-def update_mail_config(db: Session, smtp_server: Optional[str] = None, smtp_port: Optional[int] = None, use_tls: Optional[bool] = None, use_ssl: Optional[bool] = None, username: Optional[str] = None, password: Optional[str] = None, sender_email: Optional[str] = None) -> Optional[MailConfig]:
+def update_mail_config(db: Session, smtp_server: Optional[str] = None, smtp_port: Optional[int] = None, use_tls: Optional[bool] = None, use_ssl: Optional[bool] = None, username: Optional[str] = None, password: Optional[str] = None, sender_email: Optional[str] = None, sender_name: Optional[str] = None) -> Optional[MailConfig]:
     config = get_mail_config(db)
     if not config:
         return None
@@ -58,6 +60,8 @@ def update_mail_config(db: Session, smtp_server: Optional[str] = None, smtp_port
         update_values['password'] = password
     if sender_email is not None:
         update_values['sender_email'] = sender_email
+    if sender_name is not None:
+        update_values['sender_name'] = sender_name
     
     if update_values:
         statement = (

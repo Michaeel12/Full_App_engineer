@@ -12,5 +12,6 @@ class MailConfig(SQLModel, table=True):
     username: Optional[str] = Field(default=None, nullable=True)
     password: Optional[str] = Field(default=None, nullable=True)
     sender_email: str = Field(nullable=False)
+    sender_name: Optional[str] = Field(default=None, nullable=True)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

@@ -31,7 +31,6 @@ def read_my_permissions(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_session)
 ):
-    """Pobierz uprawnienia aktualnie zalogowanego użytkownika"""
     permissions = get_user_permissions(db, current_user.id)
     if not permissions:
         raise HTTPException(status_code=404, detail="User permissions not found")

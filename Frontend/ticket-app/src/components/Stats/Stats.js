@@ -16,6 +16,18 @@ const PRIORITY_COLORS = {
     high: '#ef4444'
 };
 
+const STATUS_TRANSLATIONS = {
+    open: 'Otwarty',
+    in_progress: 'W trakcie',
+    closed: 'Zamknięty'
+};
+
+const PRIORITY_TRANSLATIONS = {
+    low: 'Niski',
+    medium: 'Średni',
+    high: 'Wysoki'
+};
+
 function Stats() {
     const [statusCounts, setStatusCounts] = useState({});
     const [priorityCounts, setPriorityCounts] = useState({});
@@ -27,6 +39,8 @@ function Stats() {
     const [resolvedTicketsPerUser, setResolvedTicketsPerUser] = useState({});
     const [groupTicketsCount, setGroupTicketsCount] = useState({});
     const [resolvedTimes, setResolvedTimes] = useState({});
+    const [inProgressCount, setInProgressCount] = useState(0);
+    const [totalGroups, setTotalGroups] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -39,7 +53,7 @@ function Stats() {
             const token = localStorage.getItem("token");
             const headers = { Authorization: `Bearer ${token}` };
 
-            // Pobierz wszystkie statystyki równolegle
+            
             const [
                 statusRes,
                 priorityRes,
@@ -74,6 +88,8 @@ function Stats() {
             setTicketsByCategoryCounts(byCategoryRes.data);
             setGroupTicketsCount(groupTicketsRes.data);
             setResolvedTicketsPerUser(resolvedPerUserRes.data);
+            setInProgressCount(statusRes.data.in_progress || 0);
+            setTotalGroups(Object.keys(groupTicketsRes.data).length);
         } catch (err) {
             console.error("Błąd pobierania statystyk:", err);
             setError("Nie udało się pobrać statystyk");
@@ -86,12 +102,14 @@ function Stats() {
     if (error) return <div className="error">{error}</div>;
 
     const statusData = Object.entries(statusCounts).map(([status, count]) => ({
-        name: status,
+        name: STATUS_TRANSLATIONS[status] || status,
+        originalName: status,
         value: count
     }));
 
     const priorityData = Object.entries(priorityCounts).map(([priority, count]) => ({
-        name: priority,
+        name: PRIORITY_TRANSLATIONS[priority] || priority,
+        originalName: priority,
         count
     }));
     const ticketsByCategory = Object.entries(ticketsByCategoryCounts).map(([category, count]) => ({
@@ -123,29 +141,35 @@ function Stats() {
             
             {/* Kluczowe metryki */}
             <div className="metrics-cards">
-                <div className="metric-card" style={{borderLeft: '4px solid #3b82f6'}}>
-                    <h3>📋 Otwarte tickety</h3>
-                    <p className="metric-value" style={{color: '#3b82f6'}}>{openTicketsCount}</p>
+                <div className="metric-card blue">
+                    <h3>Otwarte tickety</h3>
+                    <p className="metric-value">{openTicketsCount}</p>
                 </div>
-                <div className="metric-card" style={{borderLeft: '4px solid #10b981'}}>
-                    <h3>✅ Rozwiązane tickety</h3>
-                    <p className="metric-value" style={{color: '#10b981'}}>{resolvedTicketsCount}</p>
+                <div className="metric-card orange">
+                    <h3>W trakcie realizacji</h3>
+                    <p className="metric-value">{inProgressCount}</p>
                 </div>
-                <div className="metric-card" style={{borderLeft: '4px solid #6366f1'}}>
-                    <h3>📊 Wszystkie tickety</h3>
-                    <p className="metric-value" style={{color: '#6366f1'}}>{totalTickets}</p>
+                <div className="metric-card green">
+                    <h3>Rozwiązane tickety</h3>
+                    <p className="metric-value">{resolvedTicketsCount}</p>
                 </div>
-                <div className="metric-card" style={{borderLeft: '4px solid #f59e0b'}}>
-                    <h3>⏱️ Średni czas rozwiązania</h3>
-                    <p className="metric-value" style={{color: '#f59e0b'}}>{avgResolutionTime}h</p>
+                <div className="metric-card indigo">
+                    <h3>Wszystkie tickety</h3>
+                    <p className="metric-value">{totalTickets}</p>
+                </div>
+                <div className="metric-card purple">
+                    <h3>Liczba grup</h3>
+                    <p className="metric-value">{totalGroups}</p>
+                </div>
+                <div className="metric-card pink">
+                    <h3>Średni czas rozwiązania</h3>
+                    <p className="metric-value">{avgResolutionTime}h</p>
                 </div>
             </div>
 
-            {/* Wykresy */}
             <div className="charts-grid">
-                {/* Status ticketów - Pie Chart */}
                 <div className="chart-container">
-                    <h3>📊 Status ticketów</h3>
+                    <h3>Status ticketów</h3>
                     <ResponsiveContainer width="100%" height={320}>
                         <PieChart>
                             <Pie
@@ -159,7 +183,7 @@ function Stats() {
                                 dataKey="value"
                             >
                                 {statusData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={STATUS_COLORS[entry.name] || COLORS[index % COLORS.length]} />
+                                    <Cell key={`cell-${index}`} fill={STATUS_COLORS[entry.originalName] || COLORS[index % COLORS.length]} />
                                 ))}
                             </Pie>
                             <Tooltip formatter={(value) => [`${value} ticketów`, 'Liczba']} />
@@ -170,7 +194,7 @@ function Stats() {
 
                 {/* Priorytety - Bar Chart */}
                 <div className="chart-container">
-                    <h3>🔥 Priorytety ticketów</h3>
+                    <h3>Priorytety ticketów</h3>
                     <ResponsiveContainer width="100%" height={320}>
                         <BarChart data={priorityData}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -178,16 +202,16 @@ function Stats() {
                             <YAxis />
                             <Tooltip formatter={(value) => [`${value} ticketów`, 'Liczba']} />
                             <Legend />
-                            <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+                            <Bar dataKey="count" name="Liczba" radius={[8, 8, 0, 0]}>
                                 {priorityData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={PRIORITY_COLORS[entry.name] || '#8884d8'} />
+                                    <Cell key={`cell-${index}`} fill={PRIORITY_COLORS[entry.originalName] || '#8884d8'} />
                                 ))}
                             </Bar>
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
                 <div className="chart-container">
-                    <h3>📁 Tickety według kategorii</h3>
+                    <h3>Tickety według kategorii</h3>
                     <ResponsiveContainer width="100%" height={320}>
                         <BarChart data={ticketsByCategory}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -195,7 +219,7 @@ function Stats() {
                             <YAxis />
                             <Tooltip formatter={(value) => [`${value} ticketów`, 'Liczba']} />
                             <Legend />
-                            <Bar dataKey="count" fill="#10b981" radius={[8, 8, 0, 0]} />
+                            <Bar dataKey="count" name="Liczba" fill="#10b981" radius={[8, 8, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -203,7 +227,7 @@ function Stats() {
 
                 {/* Tickety per użytkownik */}
                 <div className="chart-container full-width">
-                    <h3>👥 Tickety użytkowników</h3>
+                    <h3>Tickety użytkowników</h3>
                     <ResponsiveContainer width="100%" height={350}>
                         <BarChart data={userTicketsData}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -221,7 +245,7 @@ function Stats() {
                 {/* Tickety według grup */}
                 {groupTicketsData.length > 0 && (
                     <div className="chart-container full-width">
-                        <h3>👥 Tickety według grup</h3>
+                        <h3>Tickety według grup</h3>
                         <ResponsiveContainer width="100%" height={320}>
                             <BarChart data={groupTicketsData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
