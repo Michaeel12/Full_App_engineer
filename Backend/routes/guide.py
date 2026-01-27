@@ -1,5 +1,6 @@
 import logging
 import os
+from urllib.parse import quote
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlmodel import Session
 from database import get_session
@@ -17,6 +18,28 @@ UPLOAD_DIR = "guides"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 logger = logging.getLogger(__name__)
+
+
+def encode_filename_header(filename: str) -> str:
+    """
+    Enkoduje nazwę pliku dla nagłówka Content-Disposition zgodnie z RFC 5987.
+    Obsługuje znaki Unicode (np. polskie znaki diakrytyczne).
+    Zwraca string zawierający tylko znaki ASCII-safe.
+    """
+    # Próbujemy zakodować jako ASCII (fallback dla starszych przeglądarek)
+    try:
+        ascii_filename = filename.encode('ascii').decode('ascii')
+        # Jeśli się uda, używamy prostej formy
+        return f'inline; filename="{ascii_filename}"'
+    except UnicodeEncodeError:
+        # Jeśli są znaki spoza ASCII, używamy RFC 5987
+        # Tworzymy bezpieczną nazwę (tylko ASCII) jako fallback - tylko a-z, A-Z, 0-9, -, _, .
+        safe_filename = ''.join(c if (c.isascii() and (c.isalnum() or c in ('-', '_', '.'))) else '_' for c in filename)
+        # Enkodujemy pełną nazwę w formacie percent-encoding dla filename*
+        # quote() przyjmuje string i automatycznie enkoduje UTF-8
+        encoded_filename = quote(filename, safe='')
+        # Zwracamy nagłówek zgodny z RFC 5987 - ten string jest już ASCII-safe
+        return f"inline; filename=\"{safe_filename}\"; filename*=UTF-8''{encoded_filename}"
 
 guide_router = APIRouter()
 
@@ -143,13 +166,17 @@ def get_guide_file_endpoint(
 
     logger.info(f"Streaming file for guide ID: {guide_id}, MIME: {mime_type}")
 
+    # Przygotuj nazwę pliku z odpowiednim kodowaniem
+    full_filename = f"{guide.title}{guide.file_extension}"
+    content_disposition = encode_filename_header(full_filename)
 
+    # Nie używamy parametru filename w FileResponse, bo sam tworzy nagłówek Content-Disposition
+    # który nie obsługuje znaków Unicode. Zamiast tego ustawiamy ręcznie w headers.
     return FileResponse(
         path=file_path,
         media_type=mime_type,
-        filename=f"{guide.title}{guide.file_extension}",
         headers={
-            "Content-Disposition": f'inline; filename="{guide.title}{guide.file_extension}"'
+            "Content-Disposition": content_disposition
         }
     )
 
